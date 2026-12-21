@@ -1,30 +1,29 @@
-"""Funniest One-Line Excuse for Hitting Snooze (round 2 rebuild).
+"""Funniest One-Line Excuse for Hitting Snooze (final rebuild).
 
-One sentence to the alarm, asking for five more minutes: the vitamins
-lined up last night by the optimist who set the alarm still believe a
-transformation is coming, and the sleepy person cannot face their faith
-yet. R1's gym-clothes death notice ranked 982/4279 (score 570451, paid
-zone 8): the past-self family was right, but the execution circled
-through telling clothes and needed inference. This line keeps the
-past-self mechanism in one clean beat -- hopeful vitamins as witnesses
-to last night's ambition -- with the punch on the last words.
+One sentence to the alarm, asking for five more minutes: the man who set
+the alarm also promised the kids pancakes, and the sleepy person is
+negotiating that man's surrender. R2's vitamins line ranked 1533/4934
+(score 476720, paid zone 8): abstract, no concrete stakes or second
+character. This line keeps the past-self mechanism but gives it a
+domestic debt -- pancakes owed to the kids -- and a negotiation already
+in motion, with the punch on the last word.
 
-Gate (GLM-5.3-flash, brief juri persis, dua urutan label, gate8):
-vs entry live R1 menang margin 3/3; vs profil winner edisi lalu
-(bury, diadaptasi lima menit) menang margin 3/3; vs blanket-hostage
-kalah 3/2 (dicatat jujur). Agregat warisan vs live 4-1 sebelum gate8.
+Gate (GLM-5.3-flash, brief juri persis, dua urutan label, dua ronde
+segar): vs entry live R2 menang 4/4 call margin 2; vs profil winner
+edisi lalu (bury, diadaptasi lima menit) menang 3/4 (margin 3,3,3,
+kalah 2); vs profil Linda menang margin 3/3. Agregat 9-1.
 """
 
 import os
 
 ENTRY = (
-    "Five more minutes \u2014 the vitamins I lined up last night "
-    "still think I'm becoming someone."
+    "Five more minutes: the man who set you also promised the kids "
+    "pancakes, and I'm negotiating his surrender."
 )
 
 
 def main() -> None:
-    # Brief gate: UTF-8, 1-200 characters, one sentence (88 chars).
+    # Brief gate: UTF-8, 1-200 characters, one sentence (106 chars).
     assert 1 <= len(ENTRY) <= 200 and "\n" not in ENTRY and ENTRY.count(".") == 1
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as fh:
