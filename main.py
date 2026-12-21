@@ -27,6 +27,7 @@ def main() -> None:
     # spoken to the alarm and asking for five more minutes.
     assert 1 <= len(ENTRY) <= 200 and "\n" not in ENTRY and ENTRY.count(".") == 1
     assert ENTRY.lower().startswith("five more minutes")
+    assert ENTRY.endswith("surrender.")  # punch stays on the last word
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as fh:
         fh.write(ENTRY + "\n")
