@@ -23,8 +23,10 @@ ENTRY = (
 
 
 def main() -> None:
-    # Brief gate: UTF-8, 1-200 characters, one sentence (106 chars).
+    # Brief gate: UTF-8, 1-200 characters, one sentence (106 chars),
+    # spoken to the alarm and asking for five more minutes.
     assert 1 <= len(ENTRY) <= 200 and "\n" not in ENTRY and ENTRY.count(".") == 1
+    assert ENTRY.lower().startswith("five more minutes")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as fh:
         fh.write(ENTRY + "\n")
