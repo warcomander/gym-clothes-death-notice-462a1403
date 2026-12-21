@@ -16,6 +16,8 @@ ENTRY = (
 
 
 def main() -> None:
+    # Gate: UTF-8, 1-200 characters, one sentence. ENTRY is 112 chars.
+    assert 1 <= len(ENTRY) <= 200 and "\n" not in ENTRY
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as fh:
         fh.write(ENTRY + "\n")
